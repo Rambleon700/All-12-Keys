@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chords in All 12 Keys</title>
+<style>
+:root{--bg:#faf8f4;--card:#fff;--ink:#1f2328;--mute:#6b7280;--line:#e4dfd5;--acc:#c2410c;--maj:#fde7d3;--min:#dbeafe;--dim:#ede9fe;--onacc:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#16181c;--card:#1f2228;--ink:#ecebe8;--mute:#9aa0aa;--line:#33373f;--acc:#fb923c;--maj:#4a2e1a;--min:#1e3350;--dim:#372d52;--onacc:#1f1300;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#16181c;--card:#1f2228;--ink:#ecebe8;--mute:#9aa0aa;--line:#33373f;--acc:#fb923c;--maj:#4a2e1a;--min:#1e3350;--dim:#372d52;--onacc:#1f1300;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+main{max-width:760px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.7rem;margin:.2em 0}
+h2{font-size:1.15rem;margin:1.6em 0 .4em;color:var(--acc)}
+p{margin:.5em 0}
+.sub{color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 4px}
+button:hover{border-color:var(--acc)}
+button.on{background:var(--acc);color:var(--onacc);border-color:var(--acc)}
+.scale{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.note{min-width:44px;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-weight:bold}
+.step{color:var(--mute);font-size:.85rem;min-width:28px;text-align:center}
+.row{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:8px 0}
+.ch{border-radius:10px;padding:10px 2px;text-align:center;border:1px solid var(--line);cursor:pointer;overflow-wrap:anywhere;min-width:0}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ch.M{background:var(--maj)}.ch.m{background:var(--min)}.ch.d{background:var(--dim)}
+.ch.sel{outline:3px solid var(--acc);outline-offset:0}
+.ch b{display:block;font-size:clamp(.8rem,3.4vw,1.2rem)}
+.ch small{display:block;color:var(--mute)}
+.num{font-weight:bold;font-size:1.05rem}
+.tog{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.tog button{padding:6px 12px}
+.prog{display:flex;gap:10px;flex-wrap:wrap}
+.pc{padding:8px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-align:center}
+.pc b{font-size:1.3rem;display:block}
+.q{font-size:1.2rem;margin:.4em 0}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.good{background:#16a34a!important;color:#fff;border-color:#16a34a!important}
+.bad{background:#dc2626!important;color:#fff;border-color:#dc2626!important}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:5px 6px;text-align:center}
+th{background:var(--card)}
+tr.hl td,tr.hl th{background:var(--maj)}
+@media (max-width:480px){.keys{grid-template-columns:repeat(4,1fr)}.opts{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<h1>Chords in All 12 Keys</h1>
+<p class="sub">One simple pattern: learn the major scale, and the chords come for free.</p>
+
+<h2>The big idea</h2>
+<div class="card">
+<p>Every major key has <b>7 notes</b> in its scale. Build one chord on each note, using only notes from that same scale, and you get <b>7 chords</b> that always sound good together. The <i>pattern</i> of those chords (which are major, which are minor) is the <b>same in every key</b>. Learn it once and you know all 12.</p>
+<p><b>The pattern:</b> &nbsp; <span class="num">I &nbsp; ii &nbsp; iii &nbsp; IV &nbsp; V &nbsp; vi &nbsp; vii°</span></p>
+<p class="sub">Capital numerals = major chords. Lowercase = minor. ° = diminished (a tense, rarely strummed chord).</p>
+</div>
+
+<h2>Step 1: Pick a key</h2>
+<div class="keys" id="keys"></div>
+
+<h2>Step 2: The major scale</h2>
+<div class="card">
+<p>Start on the key note and climb by <b>whole steps (W = 2 frets)</b> and <b>half steps (H = 1 fret)</b> in this order: <b>W W H W W W H</b>.</p>
+<div class="scale" id="scaleRow"></div>
+<p class="sub" id="scaleNote"></p>
+</div>
+
+<h2>Step 3: Build a chord on every note</h2>
+<div class="card">
+<p>A chord = a note, plus <b>skip one</b> note in the scale, plus <b>skip another</b>. That’s three notes (a triad). Tap any chord to see how it’s built.</p>
+<div class="tog">
+<button id="bT" class="on">Triads</button><button id="bS">7th chords</button>
+</div>
+<div class="row" id="nums"></div>
+<div class="row" id="chords"></div>
+<div id="build" class="sub"></div>
+</div>
+
+<h2>Step 4: Use them</h2>
+<div class="card">
+<p>Famous progressions are just numbers. Pick one and it plays in the key you chose above.</p>
+<div class="tog" id="progBtns"></div>
+<div class="prog" id="progRow"></div>
+<p class="sub" id="progNote"></p>
+</div>
+
+<h2>Step 5: Test yourself</h2>
+<div class="card">
+<div class="tog"><button id="qA" class="on">Name the chord</button><button id="qB">Name the number</button></div>
+<div class="q" id="qText"></div>
+<div class="opts" id="qOpts"></div>
+<p id="qScore" class="sub"></p>
+</div>
+
+<h2>Cheat sheet: all 12 keys</h2>
+<div class="card tbl"><table id="tbl"></table></div>
+<p class="sub">Notice the pattern down every column: the I, IV and V are always major, and the ii, iii and vi are always minor.</p>
+</main>
+<script>
+var KEYS=["C","Db","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+var LET=["C","D","E","F","G","A","B"],NAT={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+var OFF=[0,2,4,5,7,9,11],NUM=["I","ii","iii","IV","V","vi","vii°"];
+var Q=["M","m","m","M","M","m","d"];
+var S7=["maj7","m7","m7","maj7","7","m7","m7♭5"];
+var PROGS=[["I – IV – V",[0,3,4],"Rock, blues, country: the classic three chords."],
+["I – V – vi – IV",[0,4,5,3],"The pop progression behind hundreds of hit songs."],
+["vi – IV – I – V",[5,3,0,4],"Same four chords, different starting point: a moodier feel."],
+["ii – V – I",[1,4,0],"The backbone of jazz. Try it with 7th chords on!"],
+["I – vi – IV – V",[0,5,3,4],"The ’50s doo-wop progression."]];
+var qTimer=null,key=0,sevenths=false,sel=0,prog=0,mode="A",score=0,tries=0,ans=null;
+function fmt(n){return n.replace(/([A-G])b/g,"$1♭").replace(/#/g,"♯")}
+function scale(k){
+ var r=KEYS[k],li=LET.indexOf(r[0]),pc=0,out=[];
+ var rootPc=NAT[r[0]]+(r[1]=="#"?1:r[1]=="b"?-1:0);
+ for(var i=0;i<7;i++){
+  var L=LET[(li+i)%7],want=(rootPc+OFF[i]+120)%12,d=((want-NAT[L])%12+12)%12;
+  if(d>6)d-=12;
+  out.push(L+(d==1?"#":d==-1?"b":d==2?"##":d==-2?"bb":""));
+ }
+ return out;
+}
+function chord(k,i,s7){
+ var sc=scale(k),n=sc[i],suffix;
+ if(s7)suffix=S7[i];else suffix=Q[i]=="M"?"":Q[i]=="m"?"m":"dim";
+ var notes=[sc[i],sc[(i+2)%7],sc[(i+4)%7]];
+ if(s7)notes.push(sc[(i+6)%7]);
+ return{name:fmt(n+suffix),notes:notes.map(fmt)};
+}
+function $(id){return document.getElementById(id)}
+function render(){
+ var sc=scale(key).map(fmt);
+ $("keys").innerHTML=KEYS.map(function(k,i){return '<button class="'+(i==key?"on":"")+'" onclick="setKey('+i+')">'+fmt(k)+'</button>'}).join("");
+ var steps=["","W","W","H","W","W","W","H"],h="";
+ for(var i=0;i<8;i++){
+  if(i>0)h+='<span class="step">'+steps[i]+'</span>';
+  h+='<span class="note">'+sc[i%7]+'</span>';
+ }
+ $("scaleRow").innerHTML=h;
+ $("scaleNote").textContent="The 8th note is the same as the 1st, one octave higher. Only the 7 different notes matter for the chords.";
+ $("nums").innerHTML=NUM.map(function(n){return '<div class="num" style="text-align:center">'+n+'</div>'}).join("");
+ $("chords").innerHTML=NUM.map(function(n,i){
+  var c=chord(key,i,sevenths);
+  return '<button type="button" class="ch '+Q[i]+(i==sel?" sel":"")+'" aria-pressed="'+(i==sel)+'" onclick="pick('+i+')"><b>'+c.name+'</b><small>'+({M:"major",m:"minor",d:"dim"})[Q[i]]+'</small></button>'}).join("");
+ var c=chord(key,sel,sevenths);
+ $("build").innerHTML="<b>"+NUM[sel]+" = "+c.name+"</b>: start on <b>"+c.notes[0]+"</b>, skip a note, take <b>"+c.notes[1]+"</b>, skip a note, take <b>"+c.notes[2]+"</b>"+(sevenths?", skip again, take <b>"+c.notes[3]+"</b>":"")+". Notes in the chord: "+c.notes.join(" – ")+".";
+ $("progBtns").innerHTML=PROGS.map(function(p,i){return '<button class="'+(i==prog?"on":"")+'" onclick="setProg('+i+')">'+p[0]+'</button>'}).join("");
+ $("progRow").innerHTML=PROGS[prog][1].map(function(i){var c=chord(key,i,sevenths);return '<div class="pc"><small class="sub">'+NUM[i]+'</small><b>'+c.name+'</b></div>'}).join("");
+ $("progNote").textContent=PROGS[prog][2];
+ $("bT").className=sevenths?"":"on";$("bS").className=sevenths?"on":"";
+ $("qA").className=mode=="A"?"on":"";$("qB").className=mode=="B"?"on":"";
+ var t='<tr><th>Key</th>'+NUM.map(function(n){return '<th>'+n+'</th>'}).join("")+'</tr>';
+ for(var k=0;k<12;k++){t+='<tr class="'+(k==key?"hl":"")+'"><th>'+fmt(KEYS[k])+'</th>'+NUM.map(function(n,i){return '<td>'+chord(k,i,false).name+'</td>'}).join("")+'</tr>'}
+ $("tbl").innerHTML=t;
+}
+function setKey(k){key=k;render()}
+function pick(i){sel=i;render()}
+function setProg(i){prog=i;render()}
+$("bT").onclick=function(){sevenths=false;render()};
+$("bS").onclick=function(){sevenths=true;render()};
+$("qA").onclick=function(){mode="A";score=0;tries=0;newQ();render()};
+$("qB").onclick=function(){mode="B";score=0;tries=0;newQ();render()};
+function newQ(){
+ clearTimeout(qTimer);
+ var k=Math.floor(Math.random()*12),i=Math.floor(Math.random()*7),opts=[],a;
+ if(mode=="A"){
+  a=chord(k,i,false).name;
+  $("qText").textContent="In the key of "+fmt(KEYS[k])+", what is the "+NUM[i]+" chord?";
+  var pool=[];for(var j=0;j<7;j++)pool.push(chord(k,j,false).name);
+  pool=pool.filter(function(x){return x!=a}).sort(function(){return Math.random()-.5}).slice(0,3);
+  opts=pool.concat([a]);
+ }else{
+  a=NUM[i];
+  $("qText").textContent="In the key of "+fmt(KEYS[k])+", "+chord(k,i,false).name+" is which numeral?";
+  var p2=NUM.filter(function(x){return x!=a}).sort(function(){return Math.random()-.5}).slice(0,3);
+  opts=p2.concat([a]);
+ }
+ opts.sort(function(){return Math.random()-.5});
+ ans=a;
+ $("qOpts").innerHTML=opts.map(function(o){return '<button onclick="check(this)">'+o+'</button>'}).join("");
+ $("qScore").textContent=tries?"Score: "+score+" / "+tries:"Tap an answer.";
+}
+function check(b){
+ var bs=$("qOpts").children,right=b.textContent==ans;
+ tries++;if(right)score++;
+ for(var i=0;i<bs.length;i++){bs[i].disabled=true;if(bs[i].textContent==ans)bs[i].className="good"}
+ if(!right)b.className="bad";
+ $("qScore").textContent="Score: "+score+" / "+tries+(right?" · Correct!":" · Not quite, the answer is "+ans+".");
+ qTimer=setTimeout(newQ,1300);
+}
+newQ();render();
+</script>
+</body>
+</html>
